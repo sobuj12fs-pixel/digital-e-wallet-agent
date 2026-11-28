@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<section class="card"><h1>আবেদনের স্ট্যাটাস দেখুন</h1>
+<form method="post"><label>Transaction ID</label><input name="transaction_id" required><br><br><button>স্ট্যাটাস দেখুন</button></form>
+{% if result %}<hr><p><strong>Transaction ID:</strong> {{ result.transaction_id }}</p><p><strong>স্ট্যাটাস:</strong> {{ result.status }}</p><p class="muted">জমার সময়: {{ result.created_at }}</p>{% elif request.method == 'POST' %}<p class="flash error">এই Transaction ID পাওয়া যায়নি।</p>{% endif %}
+</section>{% endblock %}

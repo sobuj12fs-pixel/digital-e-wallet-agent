@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<section class="card"><h1>লেনদেনের আবেদন জমা দিন</h1>
+<p class="muted">এটি একটি ম্যানুয়াল আবেদন ও যাচাই ব্যবস্থা। এখানে টাকা পাঠানো বা স্বয়ংক্রিয় পেমেন্ট করা হয় না।</p>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>আপনার নাম</label><input name="customer_name" maxlength="80" required>
+<label>মোবাইল নম্বর</label><input name="phone" maxlength="30" required>
+<div class="row"><div><label>পেমেন্ট মাধ্যম</label><select name="method" required><option value="">নির্বাচন করুন</option><option>bKash</option><option>Nagad</option><option>Rocket</option></select></div>
+<div><label>টাকার পরিমাণ (BDT)</label><input type="number" name="amount" min="1" max="10000000" step="0.01" required></div></div>
+<label>Transaction ID</label><input name="transaction_id" maxlength="100" required>
+<label>নোট (ঐচ্ছিক)</label><textarea name="note" maxlength="250" rows="3"></textarea><br><br>
+<button type="submit">আবেদন জমা দিন</button></form></section>
+<section class="card"><h2>আবেদনের স্ট্যাটাস</h2><p>Transaction ID দিয়ে <a href="{{ url_for('status') }}">এখানে স্ট্যাটাস দেখুন</a>।</p></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<section class="card"><h1>Admin Dashboard</h1>
+<div class="stats"><div class="stat">Pending: <b>{{ counts.Pending }}</b></div><div class="stat">Approved: <b>{{ counts.Approved }}</b></div><div class="stat">Rejected: <b>{{ counts.Rejected }}</b></div></div>
+<form method="post" action="{{ url_for('logout') }}" style="margin-top:14px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="gray">লগআউট</button></form></section>
+<section class="card"><h2>আবেদনসমূহ</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>নাম / ফোন</th><th>মাধ্যম</th><th>পরিমাণ</th><th>Transaction ID</th><th>নোট</th><th>স্ট্যাটাস</th><th>Action</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.customer_name }}<br>{{ r.phone }}</td><td>{{ r.method }}</td><td>{{ "%.2f"|format(r.amount) }} BDT</td><td>{{ r.transaction_id }}</td><td>{{ r.note }}</td><td>{{ r.status }}</td><td>
+<form method="post" action="{{ url_for('review', item_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button name="action" value="Approved">Approve</button> <button class="danger" name="action" value="Rejected">Reject</button></form></td></tr>
+{% else %}<tr><td colspan="8">এখনো কোনো আবেদন নেই।</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}
